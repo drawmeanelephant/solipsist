@@ -2,23 +2,41 @@
   "format": "boris-agent-kit",
   "schema_version": 1,
   "repository": "drawmeanelephant/boris",
-  "commit": "3ab19adf4d57e9061d880288ec1a2774ffa46a8c",
+  "commit": "f35954efd41c0b375afc9cb5ed6097df67521ced",
   "branch": "main",
   "dirty": false,
   "platform": "Darwin-arm64",
-  "zig_version": "0.17.0",
-  "compiler_id": "boris/0.8.2",
-  "vcs_revision": "3ab19ad",
+  "zig_version": "0.17.1",
+  "compiler_id": "boris/2026.11.0",
+  "vcs_revision": "f35954e",
   "binaries": [
-    {"name":"boris","path":"bin/boris","sha256":"bb49bc149d21f17ae063d0fdbca44dfb154d8adc9f3e75ab7f83d0760d96eaef"},
-    {"name":"boris-editor","path":"bin/boris-editor","sha256":"92a447fa4db2ad570bf1c0cabb7e582c233d1b967ade220bdc88100ffbd68222"},
-    {"name":"boris-package","path":"bin/boris-package","sha256":"78078392d26e893f39c8d141339238703fae26ae5ecddafccb8806fb9e87acda"},
-    {"name":"boris-source-rag","path":"bin/boris-source-rag","sha256":"b93332f74c0864a41422bde00b7980b69ea324a55947375e7fd93bc39eaf72aa"}
+    {
+      "name": "boris",
+      "path": "bin/boris",
+      "sha256": "0e4327879b2f58178d657cecba81c6f9ebb2ae670b07a590b938740ff713e20e"
+    },
+    {
+      "name": "boris-editor",
+      "path": "bin/boris-editor",
+      "sha256": "5aeea20d39362efcdece845f6a7f180da83302a65f36571fcbe682e9602d5c99"
+    },
+    {
+      "name": "boris-package",
+      "path": "bin/boris-package",
+      "sha256": "79bb01bfe411e2294d312a6c0d235592e4042a7f917fbbe98ed704dc07523ebe"
+    },
+    {
+      "name": "boris-source-rag",
+      "path": "bin/boris-source-rag",
+      "sha256": "9ef02805faa9ea8f8a6dfaab550d66453a7b3eb48afeeac58bbd2d579c2126ef"
+    }
   ],
   "notes": {
     "boris-content-audit": "graduated to drawmeanelephant/boris-content-audit (boris#834); no longer built from this checkout",
     "boris-migration-lab": "moved to its own repository before this pin",
     "editor-ui": "compiled Svelte shell at editor/ui/dist; built via 'make editor-ui', never by embed-boris.sh",
-    "sha256 basis": "debug zig-out builds at the pinned commit; binaries are not vendored, hashes identify the kit the app was developed against"
-  }
+    "sha256 basis": "debug Zig 0.17.1 archive builds at the release commit, boris -Dvcs-revision=f35954e; binaries are not vendored and CI rebuilds from source with Zig 0.17.0"
+  },
+  "tag": "v2026.11.0",
+  "oliver_commit": "af2233ba6031c7f0ef1977764ddd744b6019b681"
 }

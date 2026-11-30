@@ -78,6 +78,20 @@ final class LetterSSETests: XCTestCase {
         XCTAssertEqual(result.last, 0)
     }
 
+    @MainActor
+    func testConnectWhileStaleReloadsOnFirstRecovery() throws {
+        let client = LetterSSEClient()
+        var reloads = 0
+        var staleDetails: [String?] = []
+        client.onReload = { reloads += 1 }
+        client.onStale = { staleDetails.append($0) }
+        client.handle(SSEEvent(name: "stale", data: "4"))
+        client.handle(SSEEvent(name: "reload", data: "5"))
+        XCTAssertEqual(reloads, 1)
+        XCTAssertEqual(staleDetails.count, 1)
+        XCTAssertNil(try XCTUnwrap(staleDetails.first))
+    }
+
     // MARK: Channel gating
 
     func testEventsURLDerivedFromLoopbackHelper() throws {

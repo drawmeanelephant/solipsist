@@ -9,44 +9,37 @@ the pinned commit or supplied by an agent kit (see "Reproducing" below).
 
 | Field | Value |
 |-------|-------|
-| Commit | `3ab19adf4d57e9061d880288ec1a2774ffa46a8c` |
+| Commit | `f35954efd41c0b375afc9cb5ed6097df67521ced` |
 | Line | `main` — the integration line since `afterparty` landed via boris PR #790 |
-| Compiler id | `boris/0.8.2` (`--build-info` vcsRevision `3ab19ad`) |
-| Toolchain | Zig **0.17** (was 0.16 at the previous pin) |
-| Engine sha256 | `bb49bc14…0d96eaef` (debug `zig build`; see `SHA256SUMS`) |
+| Compiler id | `boris/2026.11.0` (`--build-info` vcsRevision `f35954e`) |
+| Toolchain | Zig **0.17.0** in CI; **0.17.1** for the recorded debug fingerprints |
+| Engine sha256 | See `SHA256SUMS` for the archive-build fingerprints |
 
-## What the pin carries (vs the previous `bf464a0` / `boris/0.8.1` pin)
+## Release compatibility
 
-- `html-build-report-0.2.0` — additive `vcsRevision` + `proofPack` mirror.
-- `boris --build-info` — one-line `boris-build-info` provenance document
-  (#776); embedded into the app bundle by `scripts/embed-boris.sh` as
-  `engine-provenance.json`.
-- Publication plan schema 3 — target `head` / `html_profile` declarations
-  (head-metadata.md); `nostr` object at schema 2.
-- **Profile-driven HTML execution** — `build` / `watch` / `validate
-  --profile PATH` execute the declared targets, layout rules, static
-  dir, sitemap, and site URL. Explicit selectors alongside `--profile`
-  now run a consistency check and refuse unselected declarations.
-- `--static-dir` / per-target `static.dir` (#804).
-- `boris graph`, `boris proof verify`, `check --fail-on-*` classes,
-  `edgeCounts` in doc-intel reports, `init --type` archetypes,
-  `oliver --to html4-strict` / `--target-profile NAME=html4_strict`.
-- Editor host (`boris-editor`) grew a normative contract
-  (`docs/contracts/editor-host.md`): managed validate + watch daemons, a
-  token-gated preview origin, a nine-mode command allowlist including
-  `proof_verify`, and a dist-writer seat. `open=` (A15) is consumed by
-  the shipped shell.
-- `watch_events_schema` remains **1** — the hello handshake is unchanged.
-- `boris-content-audit` graduated to `drawmeanelephant/boris-content-audit`
-  (boris#834); `boris-migration-lab` likewise left the repo. Solipsist's
-  content-audit verb still works via `SOLIPSIST_CONTENT_AUDIT_BIN`, a kit
-  binary, or a `../boris-content-audit` sibling checkout.
+The pin is the `v2026.11.0` release commit. Product versions now use
+`YYYY.M.PATCH` and identify provenance. IR schemas `0.2.0`–`0.4.0`,
+HTML report `html-build-report-0.2.0`, and watch schema 1 carry compatibility.
+
+The app records the generation on both `stale` and `reload` preview events.
+The stale payload is a counter, not diagnostic text. The next successful
+build reloads the letter and clears its stale badge.
+
+The editor host and compiled UI must come from this same commit. Preview
+credentials are separate from editor API credentials. Loopback preview
+requests must satisfy the server's Host and Origin checks.
+
+Boris and the standalone Compose renderer use Oliver `af2233b`. Release CI
+checks out that exact Oliver commit and embeds a universal renderer.
+Cooklang and XHTML content refusals now exit 1 with located diagnostics.
+The app uses default `boris init`; the release's six-starter trim does not
+remove a starter offered by Solipsist.
 
 ## Reproducing the binaries
 
 ```bash
-cd <boris-repo>   # checkout at 3ab19adf…
-zig build                                        # boris, boris-package, boris-source-rag, boris-job-runner
+cd <boris-repo>   # checkout at f35954ef…
+zig build -Dvcs-revision=f35954e                  # boris, boris-package, boris-source-rag, boris-job-runner
 zig build --build-file editor/build.zig          # boris-editor (+ contract probe)
 cd editor/ui && npm ci && npm run build          # editor-ui dist (or `make editor-ui` here)
 ```
@@ -57,3 +50,21 @@ what's pinned and verified. Point the app at a rebuilt engine via
 
 Full contract surface: [`docs/BORIS-CAPABILITIES.md`](../../docs/BORIS-CAPABILITIES.md)
 and [`docs/ENGINE-CONTRACTS.md`](../../docs/ENGINE-CONTRACTS.md).
+
+Run `python3 scripts/check-engine-pin.py` to check workflow pin consistency.
+Archive builds need the explicit VCS token above. Debug fingerprints record
+Zig 0.17.1; release CI builds its own optimized binaries with Zig 0.17.0.
+
+Probe rebuilt binaries in disposable projects:
+
+```bash
+python3 scripts/smoke-engine-release.py \
+  --boris /path/to/boris/zig-out/bin/boris \
+  --editor /path/to/boris/editor/zig-out/bin/boris-editor \
+  --ui-dir /path/to/boris/editor/ui/dist \
+  --oliver /path/to/oliver/zig-out/bin/oliver
+```
+
+Release CI runs this probe before signing and packaging. It checks default
+init, profile build/validate, analysis and plan output, Compose rendering,
+watch failure/recovery, Host rejection, and editor API/preview credentials.

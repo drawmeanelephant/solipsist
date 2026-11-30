@@ -10,14 +10,15 @@ Native macOS SwiftUI app. Boris is the engine — a subprocess, never a
 library. We decode its versioned JSON contracts and host the surfaces
 we refuse to write (`watch --serve`, `boris-editor`).
 
-**Baseline:** `main` `boris/0.8.2`, Zig 0.17 (the `afterparty` line
-landed via boris PR #790). **Pin:** `3ab19ad` (kit metadata in
+**Baseline:** release `v2026.11.0`, compiler `boris/2026.11.0`, Zig 0.17. **Pin:** `f35954e` (kit metadata in
 `vendor/boris-agent-kit/`). Everything the old pin carried (watch
 schema 1, `validate --watch`, `open=`, token launch line) plus:
 `html-build-report-0.2.0`, `boris --build-info`, profile-driven
 `build`/`watch`/`validate --profile` execution, `static.dir`, plan
 schema 3 (`head`/`html_profile`), `boris graph`, `proof verify`, and
-the editor host's managed daemon layer (`editor-host.md`).
+the editor host's managed daemon layer (`editor-host.md`). Product versions
+use CalVer for provenance; artifact schemas carry compatibility. The standalone
+Compose renderer matches Boris's Oliver pin `af2233b`.
 
 ## Hard boundaries
 

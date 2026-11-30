@@ -196,7 +196,7 @@ repo_commit() {
   # HEAD of a git checkout, or "" when unavailable/removed (e.g. a worktree
   # without .git, or a binary from a kit).
   local dir="${1:-}"
-  if [[ -n "$dir" && -d "$dir" ]]; then
+  if [[ -n "$dir" && -e "$dir/.git" ]]; then
     git -C "$dir" rev-parse HEAD 2>/dev/null || true
   fi
 }
