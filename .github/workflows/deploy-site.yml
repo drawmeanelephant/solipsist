@@ -27,7 +27,7 @@ jobs:
         with:
           repository: drawmeanelephant/boris
           path: boris
-          ref: 3ab19adf4d57e9061d880288ec1a2774ffa46a8c
+          ref: f35954efd41c0b375afc9cb5ed6097df67521ced
 
       # Same pin boris's own CI uses (github-pages.yml); `master` tarballs
       # rotate out of the mirrors and 404.

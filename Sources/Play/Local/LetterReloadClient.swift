@@ -1,8 +1,8 @@
 import Foundation
 
 /// One parsed SSE event from the watch helper's `/__boris/events` stream.
-/// The only event the letter acts on is `reload`; the parser is generic so
-/// the wire format is covered by tests.
+/// Successful rebuilds emit `reload`; failed rebuilds emit `stale`.
+/// Both carry the current generation counter.
 struct SSEEvent: Equatable {
     var name: String
     var data: String
@@ -131,10 +131,11 @@ final class LetterSSEClient {
         isConnected = false
     }
 
-    private func handle(_ event: SSEEvent) {
+    func handle(_ event: SSEEvent) {
         if event.name == "stale" {
-            let detail = event.data.trimmingCharacters(in: .whitespacesAndNewlines)
-            onStale?(detail.isEmpty ? nil : detail)
+            guard let generation = Int(event.data) else { return }
+            lastGeneration = generation
+            onStale?(nil)
             return
         }
         guard event.name == "reload", let generation = Int(event.data) else { return }

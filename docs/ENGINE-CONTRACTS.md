@@ -1,14 +1,23 @@
 # Engine Contracts — probed hands-on (M2–M8 design input, re-pinned)
 
+> Release integration: Solipsist now pins `v2026.11.0` / `f35954e`.
+> Historical probes below retain the compiler ids they actually observed.
+> Product CalVer is provenance; artifact schema versions carry compatibility.
+> Preview SSE `stale` and `reload` data are generation counters. Failed builds
+> also expose `/__boris/status` and inject a stale banner into served HTML.
+> Cooklang/XHTML content refusals exit 1. Editor host and UI ship together,
+> with separate API and preview credentials. Oliver is pinned to `af2233b`.
+> Recheck integration with `scripts/smoke-engine-release.py`.
+
 **Date:** 2026-08-17, updated at re-pin · **Engine:** `main`,
-`boris/0.8.2` — current pin `3ab19ad` (the `afterparty` line landed via
+`boris/0.8.2` — previous pin `3ab19ad` (the `afterparty` line landed via
 boris PR #790). §1–§9 were probed at earlier pins (`b82e9e2`/`bf464a0`,
 `boris/0.8.1`) and are annotated where the contract has since moved;
-§10 was re-probed at the current pin.
+§10 was re-probed at `3ab19ad`.
 · **Content:** the afterparty dogfood site (25 pages, /tmp/apws)
 for §1–§4; the in-repo `Stunts/happy` corpus for §5–§7.
 
-**What moved at the current pin:** `html-build-report-0.2.0` (additive
+**What moved at the previous `3ab19ad` pin:** `html-build-report-0.2.0` (additive
 `vcsRevision` + `proofPack`), publication-plan **schema 3** (target
 `head`/`html_profile`; `nostr` object at schema 2), `--build-info`
 provenance, **profile-driven execution** (`build`/`watch`/`validate

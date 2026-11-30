@@ -44,7 +44,15 @@ jobs:
         with:
           repository: drawmeanelephant/boris
           path: boris
-          ref: 3ab19adf4d57e9061d880288ec1a2774ffa46a8c
+          ref: f35954efd41c0b375afc9cb5ed6097df67521ced
+
+      # Match the standalone Compose renderer to Boris's dependency.
+      - name: Checkout Oliver renderer
+        uses: actions/checkout@v7
+        with:
+          repository: drawmeanelephant/oliver
+          path: oliver
+          ref: af2233ba6031c7f0ef1977764ddd744b6019b681
 
       - name: Set up Xcode
         run: |
@@ -100,6 +108,14 @@ jobs:
             fi
           done
 
+      - name: Build universal Oliver renderer
+        run: |
+          cd oliver
+          zig build -Dtarget=aarch64-macos -Doptimize=ReleaseFast --prefix /tmp/oliver-arm64
+          zig build -Dtarget=x86_64-macos -Doptimize=ReleaseFast --prefix /tmp/oliver-x86_64
+          lipo -create -output /tmp/oliver-universal /tmp/oliver-arm64/bin/oliver /tmp/oliver-x86_64/bin/oliver
+          lipo -info /tmp/oliver-universal
+
       # The compiled Svelte shell is platform-independent — one build feeds
       # the bundle (embed-boris.sh bundles editor/ui/dist verbatim and
       # never runs npm itself).
@@ -108,6 +124,15 @@ jobs:
           cd boris/editor/ui
           npm ci
           npm run build
+
+      - name: Smoke release integration
+        run: |
+          python3 scripts/check-engine-pin.py
+          python3 scripts/smoke-engine-release.py \
+            --boris /tmp/boris-universal \
+            --editor /tmp/boris-universal-boris-editor \
+            --ui-dir boris/editor/ui/dist \
+            --oliver /tmp/oliver-universal
 
       # Drop universal companion binaries into the kit bin dir embed
       # searches so embed-boris.sh finds them during the release build.
@@ -139,6 +164,7 @@ jobs:
       - name: Build Universal Release App
         env:
           # Discrete arches so scripts/embed-boris.sh lipo-merges a fat engine.
+          SOLIPSIST_OLIVER_BIN: /tmp/oliver-universal
           SOLIPSIST_BORIS_ARM64_BIN: /tmp/boris-arm64/bin/boris
           SOLIPSIST_BORIS_X86_64_BIN: /tmp/boris-x86_64/bin/boris
           CODE_SIGN_IDENTITY: ${{ secrets.CODE_SIGN_IDENTITY || '-' }}
